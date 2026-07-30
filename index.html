@@ -239,11 +239,13 @@ body.tresam #tubo{background:#b9b8b6}
   </div>
 
   <div id="win">
-    <div class="wtop"><b id="wnom"></b><span class="wcerrar" onclick="cerrar()">CERRAR ✕</span></div>
+    <div class="wtop"><b id="wnom"></b><div class="wnav"><button onclick="salta(-1)">← ANTERIOR</button><span class="cual" id="wcual"></span><button onclick="salta(1)">SIGUIENTE →</button><span class="wcerrar" style="margin-left:18px" onclick="cerrar()">CERRAR ✕</span></div></div>
     <div class="wbody" id="wbody"></div>
     <div class="wcarga" id="wcarga"><span id="wtxt">abriendo…</span><div class="bar"><i></i></div></div>
   </div>
 </div>
+<canvas id="texbg"></canvas>
+<div id="lb" onclick="this.classList.remove('on')"><span class="c">CERRAR ✕</span><img id="lbi" alt=""></div>
 <div id="grano"></div>
 <div id="cine"><span class="salir" onclick="cerrarCine()">SALIR ✕</span><video id="cinev" playsinline preload="none" poster="MARLON_assets/poster.jpg"><source src="MARLON_assets/cine.mp4" type="video/mp4"></video></div>
 
@@ -401,7 +403,7 @@ var FS=[
  {i:"DIR",n:"TIPOGRAFIA",e:"/",t:"specimen",p:"513 KB",f:"11·04·26",k:"tipo"},
  {i:"DIR",n:"TEXTURAS",e:"/",t:"5 objetos",p:"—",f:"22·04·26",k:"tex"},
  {i:"DIR",n:"OUTFITS",e:"/",t:"24 imágenes",p:"1,2 MB",f:"09·05·26",k:"img",
-   g:["a17.jpg","a18.jpg","a19.jpg","a20.jpg","a21.jpg","a22.jpg","a23.jpg","a24.jpg",
+   g:["a19.jpg","a20.jpg","a21.jpg","a22.jpg","a23.jpg","a24.jpg",
       "a25.jpg","a26.jpg","a28.jpg","a29.jpg","a30.jpg","a31.jpg","a32.jpg",
       "a33.jpg","a34.jpg","a35.jpg","a36.jpg","a37.jpg","a38.jpg","a39.jpg","a40.jpg"]},
  {i:"MP4",n:"NO_DIO_PARA_MAS",e:".mp4",t:"video · 0:46",p:"2.3 MB",f:"16·04·26",k:"vid"},
@@ -455,9 +457,14 @@ function abrir(o){
 
 function pintar(o){
   var h='';
-  if(o.k==='doc') h='<div class="doc"><h2>'+o.d.h+'</h2>'+o.d.c+'</div>';
-  if(o.k==='dato') h='<div class="dato">73<small>% FEMENINO · 16 A 26 · COLOMBIA</small></div>';
-  if(o.k==='img'){ h='<div class="visor">'+o.g.map(function(f){
+  if(o.k==='doc') h='<div class="doc"><p class="kicker">'+o.n.replace(/_/g,' ')+'</p><h2>'+o.d.h+'</h2>'+o.d.c+'</div>';
+  if(o.k==='dato') h='<div class="dato"><span class="cifra">73</span>'+
+    '<div class="lado"><div><b>% femenino</b><span>de la audiencia total</span></div>'+
+    '<div><b>16 — 26</b><span>rango de edad</span></div>'+
+    '<div><b>Colombia</b><span>Bogotá · microculturas</span></div>'+
+    '<div><b>27%</b><span>resto</span></div></div></div>';
+  if(o.k2==='outfits'){ h=htmlOutfits(); }
+  else if(o.k==='img'){ h='<div class="visor">'+o.g.map(function(f){
       return '<figure><img src="MARLON_assets/'+f+'" alt="" loading="lazy"><figcaption>'+f+'</figcaption></figure>';
     }).join('')+'</div>'; }
   if(o.k==='pal'){ h='<div class="swz">'+
@@ -468,10 +475,13 @@ function pintar(o){
   if(o.k==='tipo') h='<div class="doc"><h2 style="font-size:clamp(5rem,18vw,15rem)">Teko</h2>'+
     '<p style="font-family:var(--nar)">Arial Narrow · cuerpo, datos y sistema.</p></div>';
   if(o.k==='tex') h='<div class="tex">'+
-    [['Moiré CRT','Interferencia · pantalla analógica'],['Tartan Punk','Textil · rebeldía juvenil'],
-     ['Bandana Paisley','Textil · calle e identidad'],['Holograma','Material · reflejo iridiscente'],
-     ['Signal Noise','Digital · distorsión de datos']].map(function(t){
-      return '<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('')+'</div>';
+    [['moire','Moiré CRT','Interferencia · pantalla analógica'],
+     ['tartan','Tartan Punk','Textil · rebeldía juvenil'],
+     ['paisley','Bandana Paisley','Textil · calle e identidad'],
+     ['holo','Holograma','Material · reflejo iridiscente'],
+     ['noise','Signal Noise','Digital · distorsión de datos']].map(function(t){
+      return '<figure><canvas data-t="'+t[0]+'"></canvas><figcaption><b>'+t[1]+
+             '</b><span>'+t[2]+'</span></figcaption></figure>'}).join('')+'</div>';
   if(o.k==='vid') h='<video controls playsinline poster="MARLON_assets/poster.jpg">'+
     '<source src="MARLON_assets/puente.mp4" type="video/mp4"></video>'+
     '<p style="margin-top:14px;font-size:11px;letter-spacing:.14em;opacity:.5">MARLON VILLAMIL · 2:58 · ABRIL 2026</p>';
@@ -538,6 +548,109 @@ function marcar(o){
   var k=0; if(a){ a.textContent=ACT[0];
     setInterval(function(){k=(k+1)%ACT.length; a.textContent=ACT[k];},4200); }
 })();
+
+
+/* ═══ TEXTURAS GENERATIVAS · 4K sin peso, en movimiento ═══
+   Cada una es la que su nombre dice, no una caja con una etiqueta. */
+var TEX={
+ moire:function(c,x,t){var w=c.width,hh=c.height,g=x.createImageData(w,hh),d=g.data;
+   for(var j=0;j<hh;j++)for(var i=0;i<w;i++){
+     var a=Math.sin((i*0.28)+t*0.9), b=Math.sin((i*0.30)+(j*0.02)-t*1.1),
+         v=((a*b)+1)/2, p=(j*w+i)*4;
+     d[p]=18+v*60; d[p+1]=22+v*70; d[p+2]=38+v*110; d[p+3]=255;}
+   x.putImageData(g,0,0);},
+ tartan:function(c,x,t){var w=c.width,hh=c.height;
+   x.fillStyle='#151a2e';x.fillRect(0,0,w,hh);
+   var B=[[ '#741511',26],['#0c3c64',14],['#cdccca',5],['#741511',9]],o=(t*10)%54;
+   x.globalAlpha=.55;
+   for(var pass=0;pass<2;pass++){var q=-54+o;
+     while(q<Math.max(w,hh)+54){for(var k=0;k<B.length;k++){
+       x.fillStyle=B[k][0];
+       if(pass===0)x.fillRect(q,0,B[k][1],hh); else x.fillRect(0,q,w,B[k][1]);
+       q+=B[k][1];}}}
+   x.globalAlpha=1;},
+ paisley:function(c,x,t){var w=c.width,hh=c.height;
+   x.fillStyle='#741511';x.fillRect(0,0,w,hh);
+   x.strokeStyle='rgba(205,204,202,.85)';x.fillStyle='rgba(205,204,202,.16)';
+   for(var j=0;j<5;j++)for(var i=0;i<4;i++){
+     var cx=i*(w/4)+(w/8)+Math.sin(t+j)*5, cy=j*(hh/5)+(hh/10);
+     x.save();x.translate(cx,cy);x.rotate(Math.sin(t*.4+i)*.12);
+     x.beginPath();x.moveTo(0,-16);
+     x.bezierCurveTo(15,-16,20,4,4,16);x.bezierCurveTo(-4,20,-16,10,-14,-2);
+     x.bezierCurveTo(-13,-12,-7,-16,0,-16);x.closePath();
+     x.lineWidth=1.4;x.stroke();x.fill();
+     x.beginPath();x.arc(-2,-2,4,0,6.28);x.stroke();x.restore();}},
+ holo:function(c,x,t){var w=c.width,hh=c.height,g=x.createLinearGradient(0,0,w,hh);
+   for(var s=0;s<=10;s++){var p=s/10;
+     g.addColorStop(p,'hsl('+((p*300+t*40)%360)+',72%,'+(52+Math.sin(p*9+t)*16)+'%)');}
+   x.fillStyle=g;x.fillRect(0,0,w,hh);
+   x.globalCompositeOperation='overlay';
+   for(var i=0;i<w;i+=3){x.fillStyle='rgba(255,255,255,'+(.05+Math.sin(i*.1+t*2)*.05)+')';
+     x.fillRect(i,0,1.5,hh);}
+   x.globalCompositeOperation='source-over';},
+ noise:function(c,x,t){var w=c.width,hh=c.height,g=x.createImageData(w,hh),d=g.data;
+   for(var j=0;j<hh;j++){var band=Math.sin(j*.05+t*3)>.86?1:0;
+     for(var i=0;i<w;i++){var n=Math.random(),p=(j*w+i)*4;
+       if(band){d[p]=116;d[p+1]=21;d[p+2]=17;}
+       else{var v=n*255*.5+10;d[p]=v;d[p+1]=v*1.02;d[p+2]=v*1.3;}
+       d[p+3]=255;}}
+   x.putImageData(g,0,0);}
+};
+var RAFS=[];
+function pintaTex(){
+  RAFS.forEach(function(id){cancelAnimationFrame(id)}); RAFS=[];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.tex canvas').forEach(function(c){
+    var f=TEX[c.dataset.t]; if(!f) return;
+    var dpr=Math.min(devicePixelRatio||1,2);
+    c.width=Math.round(c.offsetWidth*dpr); c.height=Math.round(c.offsetHeight*dpr);
+    var x=c.getContext('2d',{alpha:false}), t=0;
+    (function loop(){ t+=.016; f(c,x,t); RAFS.push(requestAnimationFrame(loop)); })();
+  });
+}
+/* la textura también vive en el fondo del disco, no sólo en su ficha */
+(function(){
+  var c=document.getElementById('texbg'); if(!c) return;
+  function fit(){c.width=Math.round(innerWidth/3);c.height=Math.round(innerHeight/3);}
+  fit(); addEventListener('resize',fit);
+  var x=c.getContext('2d',{alpha:false}),t=0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  (function loop(){t+=.008;TEX.moire(c,x,t);requestAnimationFrame(loop)})();
+})();
+
+/* ═══ NAVEGACIÓN SIN SALIR ═══ */
+var IDX=0;
+function salta(d){
+  var abribles=FS.filter(function(o){return o.k!=='bsod'});
+  IDX=(IDX+d+abribles.length)%abribles.length;
+  abrir(abribles[IDX]);
+}
+addEventListener('keydown',function(e){
+  if(!document.getElementById('win').classList.contains('on'))return;
+  if(e.key==='ArrowRight')salta(1); if(e.key==='ArrowLeft')salta(-1);
+});
+
+
+/* ═══ OUTFITS · tres grupos reales del brand book ═══ */
+var OUT={
+ 'Casual':   ['a19.jpg','a20.jpg','a22.jpg','a23.jpg','a25.jpg','a26.jpg','a28.jpg'],
+ 'Evento':   ['a21.jpg','a24.jpg','a29.jpg','a30.jpg','a31.jpg','a32.jpg','a33.jpg'],
+ 'Tarima':   ['a34.jpg','a35.jpg','a36.jpg','a37.jpg','a38.jpg','a39.jpg','a40.jpg']
+};
+function htmlOutfits(){
+  var s='';
+  for(var g in OUT){
+    s+='<div class="grupo"><h3>'+g+'</h3><span class="n">'+OUT[g].length+' looks</span><div class="rej">';
+    s+=OUT[g].map(function(f){
+      return '<figure data-n="'+g.toUpperCase()+'" onclick="lb(\''+f+'\')">'+
+             '<img src="MARLON_assets/'+f+'" alt="" loading="lazy"></figure>';}).join('');
+    s+='</div></div>';
+  }
+  return s;
+}
+function lb(f){var b=document.getElementById('lb');
+  document.getElementById('lbi').src='MARLON_assets/'+f; b.classList.add('on');}
+addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
 
 /* ═══ MONTAJE ═══ */
 (function(){
