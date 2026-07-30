@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Brand book de Marlon - Chimbita Records. Documento interno.">
+<meta property="og:title" content="MARLON - Brand Book">
+<meta property="og:description" content="Chimbita Records - Bogota - Nostalgia generacional">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030624'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23cdccca' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARLON · /VOL_2000</title>
+<link rel="stylesheet" href="MARLON_assets/fuentes.css">
+<style>
+:root{
+  --papel:#cdccca; --papel-2:#c4c3c1; --bsod:#0c3c64; --void:#030624;
+  --blood:#741511; --tinta:#15171c; --tinta-2:#5a5d66; --claro:#e8e9f0;
+  --disp:'Teko',system-ui,sans-serif;
+  --mono:ui-monospace,'Cascadia Mono','Segoe UI Mono',Menlo,monospace;
+  --nar:'ArialNarrow7','Arial Narrow',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:#0a0a0c;color:var(--tinta);font-family:var(--mono);
+  font-size:13px;-webkit-font-smoothing:antialiased}
+
+/* ══ EL TUBO · toda la pieza vive DENTRO de una pantalla de fósforo ══
+   "Pantallas de tubo con scanlines" — ATMÓSFERA del propio brand book. */
+#tubo{position:fixed;inset:0;background:var(--papel);overflow:hidden;
+  transition:background 1.1s cubic-bezier(.16,1,.3,1)}
+body.digital #tubo{background:var(--void);color:var(--claro)}
+#tubo::before{content:"";position:absolute;inset:-2px;pointer-events:none;z-index:900;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px)}
+#tubo::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:901;
+  box-shadow:inset 0 0 140px rgba(0,0,0,.34),inset 0 0 40px rgba(0,0,0,.14);
+  background:radial-gradient(120% 90% at 50% 50%,transparent 58%,rgba(0,0,0,.22) 100%)}
+#grano{position:fixed;inset:0;pointer-events:none;z-index:902;opacity:.11;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+
+/* ══ MONTAJE DEL VOLUMEN ══ */
+#mount{position:fixed;inset:0;z-index:800;background:var(--void);color:#8f9db8;
+  display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vw,90px);
+  letter-spacing:.06em;line-height:2}
+#mount .l{opacity:0}
+#mount .l b{color:#e8e9f0;font-weight:400}
+#mount .bar{margin-top:22px;width:min(46vw,380px);height:2px;background:rgba(255,255,255,.16)}
+#mount .bar i{display:block;height:100%;width:0;background:#e8e9f0}
+
+/* ══ EL DISCO ══ */
+.disco{position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:clamp(20px,3.4vw,44px);gap:clamp(14px,2vw,26px);z-index:10}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;
+  border-bottom:1px solid rgba(21,23,28,.16);padding-bottom:12px}
+body.digital .cab{border-color:rgba(232,233,240,.18)}
+.cab h1{font-family:var(--disp);font-size:clamp(2.4rem,6vw,4.6rem);line-height:.8;
+  letter-spacing:.01em;text-transform:uppercase;font-weight:600}
+/* opacidades medidas: en claro el texto necesita >=.70 para 4,5:1; en oscuro >=.52.
+   Aqui se atenua con alpha del color, NO con opacity: opacity agrupa y el hijo
+   nunca puede subir por encima del padre (el acento se quedaba en 4,26:1). */
+.cab .meta{text-align:right;font-size:11px;letter-spacing:.14em;line-height:1.9;
+  color:rgba(21,23,28,.84)}
+body.digital .cab .meta{color:rgba(232,233,240,.78)}
+.cab .meta .arco{color:var(--blood)}
+body.digital .cab .meta .arco{color:var(--claro)}  /* blood sobre void = 1,76:1 · imposible */
+
+.lista{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.fila{display:grid;grid-template-columns:22px 1fr 108px 96px 74px;gap:14px;align-items:center;
+  padding:11px 8px;border-bottom:1px solid rgba(21,23,28,.07);cursor:pointer;
+  transition:background .16s,padding-left .16s;font-size:12.5px}
+body.digital .fila{border-color:rgba(232,233,240,.09)}
+.fila:hover{background:rgba(116,21,17,.07);padding-left:16px}
+.fila .ic{opacity:.78;font-size:11px;white-space:nowrap}  /* el ✓ no debe saltar de linea */
+.fila .nom{font-weight:400;letter-spacing:.01em;min-width:0;overflow-wrap:anywhere}
+.fila .nom em{font-style:normal;opacity:.72}
+.fila .tip,.fila .pes,.fila .fec{font-size:11px;opacity:.72;letter-spacing:.06em}
+.fila.lock .nom,.fila.lock .tip{opacity:.78}
+.fila.lock .nom em{opacity:.92}
+.fila.lock:hover{background:rgba(12,60,100,.1)}
+.fila:focus-visible{outline:2px solid var(--blood);outline-offset:-2px;background:rgba(116,21,17,.07)}
+body.digital .fila:focus-visible{outline-color:var(--claro)}
+
+.pie{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.13em;opacity:.75}
+
+/* ══ VENTANA · cada tipo de archivo se abre distinto ══ */
+#win{position:absolute;inset:0;z-index:400;display:none;flex-direction:column;
+  background:var(--papel)}
+body.digital #win{background:var(--void)}
+#win.on{display:flex}
+.wtop{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,3.4vw,44px);
+  border-bottom:1px solid rgba(21,23,28,.16);font-size:11px;letter-spacing:.16em}
+body.digital .wtop{border-color:rgba(232,233,240,.18)}
+.wtop b{font-weight:400}
+.wcerrar{cursor:pointer;opacity:.85;letter-spacing:.2em;
+  padding:15px 6px;margin:-15px -6px;min-height:44px;display:flex;align-items:center}
+.wcerrar:hover{opacity:1;color:var(--blood)}
+body.digital .wcerrar:hover{color:var(--claro);text-decoration:underline}
+.wbody{flex:1;overflow-y:auto;padding:clamp(24px,4vw,64px)}
+.wcarga{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;background:inherit;z-index:5;font-size:11px;letter-spacing:.16em}
+.wcarga .bar{width:min(40vw,300px);height:2px;background:rgba(21,23,28,.14)}
+body.digital .wcarga .bar{background:rgba(232,233,240,.16)}
+.wcarga .bar i{display:block;height:100%;width:0;background:var(--blood)}
+body.digital .wcarga .bar i{background:var(--claro)}  /* el blood no se ve sobre void */
+
+/* tipos */
+.doc{font-family:var(--nar);font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.62;max-width:34em}
+.doc h2{font-family:var(--disp);font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:.9;
+  text-transform:uppercase;margin-bottom:26px;letter-spacing:.01em}
+.doc p{margin-bottom:16px;opacity:.86}
+.doc .si,.doc .no{border-left:2px solid var(--blood);padding-left:16px;margin:22px 0}
+.doc .no{border-color:var(--tinta-2)}
+.visor{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.visor figure{position:relative}
+.visor img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
+  image-rendering:pixelated}   /* lo-fi INTENCIONAL: el pixel duro, no borroso */
+.visor figcaption{font-size:11px;letter-spacing:.1em;opacity:.72;padding-top:5px}
+.dato{font-family:var(--disp);font-size:clamp(7rem,26vw,22rem);line-height:.76;letter-spacing:-.03em}
+.dato small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.2em;opacity:.72;margin-top:18px}
+.swz{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;min-height:52vh}
+.swz div{display:flex;align-items:flex-end;padding:16px;font-size:11px;letter-spacing:.12em;cursor:pointer}
+.tex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tex div{border:1px solid rgba(21,23,28,.16);padding:18px;min-height:150px;
+  display:flex;flex-direction:column;justify-content:space-between}
+body.digital .tex div{border-color:rgba(232,233,240,.2)}
+.tex b{font-family:var(--disp);font-size:1.7rem;font-weight:600;letter-spacing:.02em}
+.tex span{font-size:11px;letter-spacing:.1em;opacity:.72}
+.swz div{min-height:44px}
+video{width:100%;max-height:74vh;object-fit:contain;background:#000}
+
+/* ══ EL CUELGUE · "el azul de un BSOD a las 3am" ══ */
+#bsod{position:fixed;inset:0;z-index:990;background:var(--bsod);color:#fff;display:none;
+  flex-direction:column;justify-content:center;padding:clamp(30px,8vw,120px);
+  font-family:var(--mono);font-size:clamp(12px,1.3vw,15px);line-height:2}
+#bsod.on{display:flex}
+#bsod h3{font-family:var(--disp);font-size:clamp(3rem,9vw,7rem);line-height:.86;
+  margin-bottom:28px;text-transform:uppercase}
+#bsod .k{background:#fff;color:var(--bsod);padding:1px 7px}
+#bsod .cur::after{content:"_";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+
+/* ══ EL ESCRITORIO ES ÉL ══ */
+#fondo{position:absolute;inset:0;z-index:1;overflow:hidden}
+#fondo img{width:100%;height:100%;object-fit:cover;object-position:22% 30%;
+  filter:contrast(1.05) saturate(.9);opacity:.5;
+  transition:opacity 1.1s,filter 1.1s}
+body.digital #fondo img{opacity:.22;filter:contrast(1.1) saturate(.55) brightness(.7)}
+#fondo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(92deg,rgba(205,204,202,.94) 0%,rgba(205,204,202,.8) 42%,rgba(205,204,202,.5) 100%)}
+body.digital #fondo::after{
+  background:linear-gradient(92deg,rgba(3,6,36,.94),rgba(3,6,36,.82) 44%,rgba(3,6,36,.55))}
+/* el wordmark, a escala, ocluido por la foto.
+   Va en la franja central: la unica columna sin texto en ningun ancho >=761px.
+   Antes vivia abajo-izquierda y se comia la fila 3_pistas (3,29:1 medido). */
+#marca{position:absolute;left:40%;bottom:clamp(46px,9vh,110px);z-index:9;
+  width:min(24vw,300px);mix-blend-mode:multiply;opacity:.85;pointer-events:none}
+body.digital #marca{mix-blend-mode:screen;filter:invert(1) brightness(1.6)}
+/* el monograma en la cabecera */
+.cab .mv{width:44px;margin-right:16px;vertical-align:-6px}
+body.digital .cab .mv{filter:invert(1)}
+.cab h1{display:flex;align-items:center}
+/* miniatura real en las filas que son imagenes */
+.fila .th{width:38px;height:38px;object-fit:cover;image-rendering:pixelated;
+  border:1px solid rgba(21,23,28,.18);display:block}
+.fila{grid-template-columns:34px 38px minmax(0,1fr) 108px 96px 74px}
+
+
+/* ══ EL VIDEO TOMA EL CONTROL · no es un archivo, es lo que rompe el disco ══ */
+#cine{position:fixed;inset:0;z-index:970;background:#000;display:none;
+  align-items:center;justify-content:center}
+#cine.on{display:flex}
+#cine video{width:100%;height:100%;object-fit:contain}
+#cine .salir{position:absolute;top:22px;right:26px;z-index:2;color:#fff;opacity:.45;
+  cursor:pointer;font-size:11px;letter-spacing:.2em;font-family:var(--mono)}
+#cine .salir:hover{opacity:1}
+
+/* ══ EL DISCO ESTÁ VIVO ══ */
+.hud{display:flex;gap:20px;align-items:center}
+.led{width:6px;height:6px;border-radius:50%;background:var(--blood);
+  animation:lat 2.6s ease-in-out infinite}
+@keyframes lat{0%,88%,100%{opacity:.25}92%{opacity:1}}
+#reloj{font-variant-numeric:tabular-nums;letter-spacing:.12em}
+#act{opacity:.95;font-size:11px;letter-spacing:.1em}
+/* progreso de exploración: el disco sabe qué has visto */
+.fila.visto .nom{opacity:.78}
+.fila.visto .nom em{opacity:.92}   /* .78 × .92 = .72 · el minimo medido es .70 */
+.fila.visto .ic::after{content:" ✓";color:var(--blood)}
+#prog{height:2px;background:rgba(21,23,28,.12);width:min(30vw,240px)}
+body.digital #prog{background:rgba(232,233,240,.16)}
+#prog i{display:block;height:100%;width:0;background:var(--blood);transition:width .6s cubic-bezier(.16,1,.3,1)}
+body.digital #prog i{background:var(--claro)}
+body.digital .fila.visto .ic::after{color:var(--claro)}
+/* 3AM · su ATMÓSFERA nombra una hora concreta */
+body.tresam #fondo img{filter:contrast(1.15) saturate(.5) brightness(.62)}
+body.tresam #tubo{background:#b9b8b6}
+
+/* ══ MOVIMIENTO REDUCIDO · se apaga TODO, no solo el grano ══ */
+@media (prefers-reduced-motion:reduce){
+  #grano,#tubo::before{display:none}
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;
+    transition-duration:1ms!important;scroll-behavior:auto!important}
+}
+
+/* ══ UNA MANO · 390px ══ */
+@media (max-width:760px){
+  .disco{gap:12px}
+  .cab{flex-direction:column;align-items:flex-start;gap:10px}
+  .cab .meta{text-align:left;line-height:1.75}
+  .cab h1{font-size:clamp(2.2rem,13vw,3.4rem)}
+  .cab .mv{width:34px;margin-right:11px;vertical-align:-4px}
+  #marca{display:none}          /* en movil no hay franja libre: colisiona con las filas */
+  /* a 390 la columna derecha cae donde el velo es mas fino y la foto se comia
+     el texto (3,86:1 medido en "4 imágenes"). Se cierra el velo, la foto sigue ahi. */
+  #fondo::after{background:linear-gradient(92deg,rgba(205,204,202,.95) 0%,rgba(205,204,202,.9) 42%,rgba(205,204,202,.84) 100%)}
+  body.digital #fondo::after{background:linear-gradient(92deg,rgba(3,6,36,.95),rgba(3,6,36,.9) 44%,rgba(3,6,36,.84))}
+  /* la ultima columna a "auto": con ancho fijo, "muestrario" se cortaba */
+  .fila{grid-template-columns:30px 34px minmax(0,1fr) auto;gap:6px;padding:13px 2px;min-height:52px}
+  .fila .th{width:34px;height:34px}
+  .fila .ic{font-size:11px}
+  .fila .tip{font-size:11px;text-align:right;opacity:.86;white-space:nowrap}
+  .fila .pes,.fila .fec{display:none}
+  .fila:hover{padding-left:2px}
+  .fila .nom{font-size:14px}
+  .pie{flex-direction:column;gap:6px;align-items:flex-start}
+  .visor{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .wbody{padding:22px 20px 40px}
+}
+</style>
+
+<div id="tubo">
+  <div id="fondo"><img src="MARLON_assets/a02.jpg" alt="Marlon"></div>
+  <img id="marca" src="MARLON_assets/a03.png" alt="Marlon">
+  <div class="disco" id="disco">
+    <div class="cab">
+      <h1><img class="mv" src="MARLON_assets/a08.png" alt="">Marlon</h1>
+      <div class="meta">/VOL_2000 · CHIMBITA RECORDS<br>BOGOTÁ · NOSTALGIA GENERACIONAL<br>
+        <span class="arco">ANALÓGICO ↔ DIGITAL</span></div>
+    </div>
+    <div class="lista" id="lista"></div>
+    <div class="pie"><div class="hud"><span class="led"></span><span id="pie-n"></span><span id="prog"><i></i></span><span id="act"></span></div><div class="hud"><span id="reloj"></span><span>EL SONIDO ES EL PROTAGONISTA</span></div></div>
+  </div>
+
+  <div id="win">
+    <div class="wtop"><b id="wnom"></b><span class="wcerrar" onclick="cerrar()">CERRAR ✕</span></div>
+    <div class="wbody" id="wbody"></div>
+    <div class="wcarga" id="wcarga"><span id="wtxt">abriendo…</span><div class="bar"><i></i></div></div>
+  </div>
+</div>
+<div id="grano"></div>
+<div id="cine"><span class="salir" onclick="cerrarCine()">SALIR ✕</span><video id="cinev" playsinline preload="none" poster="MARLON_assets/poster.jpg"><source src="MARLON_assets/cine.mp4" type="video/mp4"></video></div>
+
+<noscript>
+  <style>
+    html,body{overflow:auto!important;height:auto!important}
+    #tubo,#grano,#mount,#cine,#bsod,#marca{display:none!important}
+    #sinjs{position:relative;z-index:1;background:var(--papel);color:var(--tinta);
+      min-height:100%;padding:clamp(20px,3.4vw,44px) clamp(20px,3.4vw,44px) 64px}
+    #sinjs .cab{border-bottom:1px solid rgba(21,23,28,.2);padding-bottom:12px;margin-bottom:30px}
+    #sinjs h1{font-family:var(--disp);font-size:clamp(2.4rem,6vw,4.6rem);line-height:.8;
+      text-transform:uppercase;font-weight:600;display:flex;align-items:center}
+    #sinjs h1 img{width:44px;margin-right:16px;vertical-align:-6px}
+    #sinjs .meta{font-size:11px;letter-spacing:.14em;opacity:.78;line-height:1.9;margin-top:14px}
+    #sinjs section{max-width:74em;margin-bottom:44px}
+    #sinjs ul{list-style:none;font-size:12.5px}
+    #sinjs li{border-bottom:1px solid rgba(21,23,28,.1);padding:11px 4px;
+      display:flex;justify-content:space-between;gap:16px}
+    #sinjs li span{opacity:.72;font-size:11px;letter-spacing:.06em}
+    #sinjs .swz div{color:#fff}
+    #sinjs .swz div:first-child{color:var(--tinta)}
+  </style>
+  <div id="sinjs">
+    <div class="cab">
+      <h1><img src="MARLON_assets/a08.png" alt="">Marlon</h1>
+      <div class="meta">/VOL_2000 · CHIMBITA RECORDS · BOGOTÁ · NOSTALGIA GENERACIONAL<br>
+        ANALÓGICO ↔ DIGITAL · EL SONIDO ES EL PROTAGONISTA</div>
+    </div>
+    <section><ul>
+      <li>01_CONCEPTO_DE_ERA.txt <span>documento</span></li>
+      <li>STORYWORLD/ <span>4 objetos</span></li>
+      <li>audiencia_73.csv <span>hoja</span></li>
+      <li>IDENTIDAD/ <span>4 imágenes</span></li>
+      <li>paleta.aco <span>muestrario</span></li>
+      <li>TIPOGRAFIA/ <span>specimen</span></li>
+      <li>TEXTURAS/ <span>5 objetos</span></li>
+      <li>OUTFITS/ <span>24 imágenes</span></li>
+      <li>NO_DIO_PARA_MAS.mp4 <span>video</span></li>
+      <li>anti_referencias.txt <span>documento</span></li>
+      <li>3_pistas_SIN_MASTERIZAR/ <span>bloqueado</span></li>
+    </ul></section>
+    <section class="doc"><h2>Concepto de era</h2>
+      <p>Marlon vive atrapado en el puente entre el pasado y el presente. Su proyecto nace de la
+      tensión entre dos épocas: los 2000 con sus álbumes de fotos, sistemas operativos que se
+      colgaban, y esa interconexión “digital” que se sentía orgánica — hasta la época moderna con
+      la velocidad de las redes sociales, el scroll infinito, y lo efímero de las conexiones reales.</p>
+      <div class="si"><b>LO QUE SÍ ES</b><p>Aventura juvenil, curiosidad, descubrimiento. VHS,
+      sistemas operativos, glitch como textura emocional. Cultura de época 2000s adaptada a Bogotá.
+      Underground íntimo.</p></div>
+      <div class="no"><b>LO QUE NO ES</b><p>No es cyberpunk — no hay distopía ni hackers. No es
+      retro-kitsch — no es ironía, es honestidad. No es “influencer” ni “artista” como etiqueta.</p></div>
+    </section>
+    <section class="doc"><h2>Storyworld</h2>
+      <p><b>LUGAR</b><br>Bogotá, Colombia. La ciudad real — no idealizada, no distopificada.
+      Vista con el filtro nostálgico de quien creció entre pantallas.</p>
+      <p><b>TIEMPO</b><br>Los 2000 extendidos. La última generación que tocó lo analógico y la
+      primera que creció con lo digital. El reggaetón de Daddy Yankee sonando en los cumpleaños.</p>
+      <p><b>ATMÓSFERA</b><br>Pantallas de tubo con scanlines. El azul de un BSOD de Windows a las
+      3am. Lo-fi intencional: webcams, cámaras análogas, grabaciones de pantalla con zoom. Todo se
+      ve como si lo hubieras encontrado en un disco duro viejo — pero suena nuevo.</p>
+      <p><b>PERSONAJES</b><br>Gente real de Bogotá que pertenece a subculturas de la ciudad.</p>
+    </section>
+    <section class="doc"><h2>Anti-referencias</h2>
+      <p>Cosas que el proyecto no hace, no imita y no persigue.</p>
+      <div class="no"><p>No es cyberpunk. No es retro-kitsch. No es ironía. No es una etiqueta.</p></div>
+    </section>
+    <section class="doc"><h2>Audiencia</h2><div class="dato">73<small>% FEMENINO · 16 A 26 · COLOMBIA</small></div></section>
+    <section><div class="swz">
+      <div style="background:#CDCCCA">PAPEL · #CDCCCA</div>
+      <div style="background:#741511">BLOOD · #741511</div>
+      <div style="background:#0C3C64">BSOD 3AM · #0C3C64</div>
+      <div style="background:#030624">VOID · #030624</div>
+    </div></section>
+    <section class="doc"><h2>Teko</h2><p>Arial Narrow · cuerpo, datos y sistema.</p></section>
+    <section><div class="tex">
+      <div><b>Moiré CRT</b><span>Interferencia · pantalla analógica</span></div>
+      <div><b>Tartan Punk</b><span>Textil · rebeldía juvenil</span></div>
+      <div><b>Bandana Paisley</b><span>Textil · calle e identidad</span></div>
+      <div><b>Holograma</b><span>Material · reflejo iridiscente</span></div>
+      <div><b>Signal Noise</b><span>Digital · distorsión de datos</span></div>
+    </div></section>
+    <section><div class="visor">
+      <figure><img src="MARLON_assets/a08.png" alt="Identidad"><figcaption>a08.png</figcaption></figure>
+      <figure><img src="MARLON_assets/a12.png" alt="Identidad"><figcaption>a12.png</figcaption></figure>
+      <figure><img src="MARLON_assets/a03.png" alt="Identidad"><figcaption>a03.png</figcaption></figure>
+      <figure><img src="MARLON_assets/a13.png" alt="Identidad"><figcaption>a13.png</figcaption></figure>
+    </div></section>
+    <section><div class="visor">
+      <figure><img src="MARLON_assets/a17.jpg" alt="Outfit"><figcaption>a17.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a18.jpg" alt="Outfit"><figcaption>a18.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a19.jpg" alt="Outfit"><figcaption>a19.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a20.jpg" alt="Outfit"><figcaption>a20.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a21.jpg" alt="Outfit"><figcaption>a21.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a22.jpg" alt="Outfit"><figcaption>a22.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a23.jpg" alt="Outfit"><figcaption>a23.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a24.jpg" alt="Outfit"><figcaption>a24.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a25.jpg" alt="Outfit"><figcaption>a25.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a26.jpg" alt="Outfit"><figcaption>a26.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a27.jpg" alt="Outfit"><figcaption>a27.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a28.jpg" alt="Outfit"><figcaption>a28.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a29.jpg" alt="Outfit"><figcaption>a29.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a30.jpg" alt="Outfit"><figcaption>a30.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a31.jpg" alt="Outfit"><figcaption>a31.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a32.jpg" alt="Outfit"><figcaption>a32.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a33.jpg" alt="Outfit"><figcaption>a33.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a34.jpg" alt="Outfit"><figcaption>a34.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a35.jpg" alt="Outfit"><figcaption>a35.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a36.jpg" alt="Outfit"><figcaption>a36.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a37.jpg" alt="Outfit"><figcaption>a37.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a38.jpg" alt="Outfit"><figcaption>a38.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a39.jpg" alt="Outfit"><figcaption>a39.jpg</figcaption></figure>
+      <figure><img src="MARLON_assets/a40.jpg" alt="Outfit"><figcaption>a40.jpg</figcaption></figure>
+    </div></section>
+    <section class="doc"><h2>No dio para más</h2>
+      <p>El sistema no pudo abrir 3_pistas_SIN_MASTERIZAR. Material inédito.
+      Fecha de lanzamiento: DESCONOCIDA.</p>
+      <p><a href="MARLON_assets/cine.mp4">Ver NO_DIO_PARA_MAS.mp4</a></p>
+    </section>
+  </div>
+</noscript>
+
+<div id="mount">
+  <div class="l">&gt; montando volumen <b>/VOL_2000</b></div>
+  <div class="l">&gt; ATRAPADO EN LOS 2000</div>
+  <div class="l">&gt; arco: <b>ANALÓGICO ↔ DIGITAL</b></div>
+  <div class="l">&gt; escenario: BOGOTÁ</div>
+  <div class="l">&gt; 11 objetos · 1 bloqueado</div>
+  <div class="l">&gt; <b>el sonido es el protagonista</b></div>
+  <div class="bar"><i></i></div>
+</div>
+
+<div id="bsod">
+  <h3>No dio<br>para más</h3>
+  <p>El sistema no pudo abrir <b>3_pistas_SIN_MASTERIZAR</b>.</p>
+  <p>Material inédito. Fecha de lanzamiento: <span class="k">DESCONOCIDA</span>.</p>
+  <p style="opacity:.7;margin-top:18px">La última generación que tocó lo analógico<br>
+     y la primera que creció con lo digital.</p>
+  <p style="margin-top:30px" class="cur">reiniciando del otro lado del puente</p>
+</div>
+
+<script src="MARLON_assets/motor.js"></script>
+<script>
+/* ═══ EL DISCO · su contenido es el brand book, nada inventado ═══ */
+var FS=[
+ {i:"TXT",n:"01_CONCEPTO_DE_ERA",e:".txt",t:"documento",p:"2 KB",f:"02·03·26",k:"doc",d:{
+   h:"Concepto de era",
+   c:"<p>Marlon vive atrapado en el puente entre el pasado y el presente. Su proyecto nace de la tensión entre dos épocas: los 2000 con sus álbumes de fotos, sistemas operativos que se colgaban, y esa interconexión “digital” que se sentía orgánica — hasta la época moderna con la velocidad de las redes sociales, el scroll infinito, y lo efímero de las conexiones reales.</p><div class='si'><b>LO QUE SÍ ES</b><p>Aventura juvenil, curiosidad, descubrimiento. VHS, sistemas operativos, glitch como textura emocional. Cultura de época 2000s adaptada a Bogotá. Underground íntimo.</p></div><div class='no'><b>LO QUE NO ES</b><p>No es cyberpunk — no hay distopía ni hackers. No es retro-kitsch — no es ironía, es honestidad. No es “influencer” ni “artista” como etiqueta.</p></div>"}},
+ {i:"DIR",n:"STORYWORLD",e:"/",t:"4 objetos",p:"—",f:"14·03·26",k:"doc",d:{
+   h:"Storyworld",
+   c:"<p><b>LUGAR</b><br>Bogotá, Colombia. La ciudad real — no idealizada, no distopificada. Vista con el filtro nostálgico de quien creció entre pantallas.</p><p><b>TIEMPO</b><br>Los 2000 extendidos. La última generación que tocó lo analógico y la primera que creció con lo digital. El reggaetón de Daddy Yankee sonando en los cumpleaños.</p><p><b>ATMÓSFERA</b><br>Pantallas de tubo con scanlines. El azul de un BSOD de Windows a las 3am. Lo-fi intencional: webcams, cámaras análogas, grabaciones de pantalla con zoom. Todo se ve como si lo hubieras encontrado en un disco duro viejo — pero suena nuevo.</p><p><b>PERSONAJES</b><br>Gente real de Bogotá que pertenece a subculturas de la ciudad.</p>"}},
+ {i:"CSV",n:"audiencia_73",e:".csv",t:"hoja",p:"1 KB",f:"28·02·26",k:"dato"},
+ {i:"DIR",n:"IDENTIDAD",e:"/",t:"4 imágenes",p:"512 KB",f:"09·04·26",k:"img",
+   g:["a08.png","a12.png","a03.png","a13.png"]},
+ {i:"ACO",n:"paleta",e:".aco",t:"muestrario",p:"4 KB",f:"09·04·26",k:"pal"},
+ {i:"DIR",n:"TIPOGRAFIA",e:"/",t:"specimen",p:"513 KB",f:"11·04·26",k:"tipo"},
+ {i:"DIR",n:"TEXTURAS",e:"/",t:"5 objetos",p:"—",f:"22·04·26",k:"tex"},
+ {i:"DIR",n:"OUTFITS",e:"/",t:"24 imágenes",p:"1,2 MB",f:"09·05·26",k:"img",
+   g:["a17.jpg","a18.jpg","a19.jpg","a20.jpg","a21.jpg","a22.jpg","a23.jpg","a24.jpg",
+      "a25.jpg","a26.jpg","a28.jpg","a29.jpg","a30.jpg","a31.jpg","a32.jpg",
+      "a33.jpg","a34.jpg","a35.jpg","a36.jpg","a37.jpg","a38.jpg","a39.jpg","a40.jpg"]},
+ {i:"MP4",n:"NO_DIO_PARA_MAS",e:".mp4",t:"video · 0:46",p:"2.3 MB",f:"16·04·26",k:"vid"},
+ {i:"TXT",n:"anti_referencias",e:".txt",t:"documento",p:"1 KB",f:"12·05·26",k:"doc",d:{
+   h:"Anti-referencias",c:"<p>Cosas que el proyecto no hace, no imita y no persigue.</p><div class='no'><p>No es cyberpunk. No es retro-kitsch. No es ironía. No es una etiqueta.</p></div>"}},
+ {i:"LCK",n:"3_pistas_SIN_MASTERIZAR",e:"/",t:"bloqueado",p:"—",f:"—",k:"bsod",lock:1}
+];
+
+var lista=document.getElementById('lista');
+FS.forEach(function(o,ix){
+  var d=document.createElement('div');
+  d.className='fila'+(o.lock?' lock':'');
+  var th = o.g ? '<img class="th" src="MARLON_assets/'+o.g[0]+'" alt="">'
+               : (o.k==='vid' ? '<img class="th" src="MARLON_assets/poster.jpg" alt="">' : '<span></span>');
+  d.innerHTML='<span class="ic">'+o.i+'</span>'+th+'<span class="nom">'+o.n+'<em>'+o.e+
+    '</em></span><span class="tip">'+o.t+'</span><span class="pes">'+o.p+'</span><span class="fec">'+o.f+'</span>';
+  d.onclick=function(){abrir(o)};
+  /* teclado: 11 objetos que solo abren con raton no son un disco, son un cuadro */
+  d.tabIndex=0; d.setAttribute('role','button');
+  d.setAttribute('aria-label','Abrir '+o.n+o.e+' · '+o.t);
+  d.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();abrir(o)}};
+  lista.appendChild(d);
+});
+document.getElementById('pie-n').textContent=FS.length+' OBJETOS · 1 BLOQUEADO';
+
+var win=document.getElementById('win'),wb=document.getElementById('wbody'),
+    wc=document.getElementById('wcarga'),wn=document.getElementById('wnom');
+
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cerrar(){win.classList.remove('on')}
+addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+
+function abrir(o){
+  if(o.k==='bsod'){ colgar(); return; }
+  if(o.k==='vid'){ marcar(o); abrirCine(); return; }
+  marcar(o);
+  wn.textContent=o.n+o.e;
+  wb.innerHTML='';
+  win.classList.add('on');
+  /* LA ESPERA · algo que tarda es algo que importa. Lo analógico, sin disfraz. */
+  wc.style.display='flex';
+  var bar=wc.querySelector('i');
+  bar.style.width='0';
+  document.getElementById('wtxt').textContent='abriendo '+o.n+o.e+' · '+o.p;
+  var t=o.p.indexOf('MB')>0?1100:520;
+  if(window.gsap&&!RM){
+    gsap.to(bar,{width:'100%',duration:t/1000,ease:'power1.inOut',
+      onComplete:function(){wc.style.display='none';pintar(o)}});
+  } else { setTimeout(function(){wc.style.display='none';pintar(o)},t); }
+}
+
+function pintar(o){
+  var h='';
+  if(o.k==='doc') h='<div class="doc"><h2>'+o.d.h+'</h2>'+o.d.c+'</div>';
+  if(o.k==='dato') h='<div class="dato">73<small>% FEMENINO · 16 A 26 · COLOMBIA</small></div>';
+  if(o.k==='img'){ h='<div class="visor">'+o.g.map(function(f){
+      return '<figure><img src="MARLON_assets/'+f+'" alt="" loading="lazy"><figcaption>'+f+'</figcaption></figure>';
+    }).join('')+'</div>'; }
+  if(o.k==='pal'){ h='<div class="swz">'+
+    [['#CDCCCA','#15171c','PAPEL'],['#741511','#fff','BLOOD'],
+     ['#0C3C64','#fff','BSOD 3AM'],['#030624','#fff','VOID']].map(function(c){
+      return '<div style="background:'+c[0]+';color:'+c[1]+'" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+c[0]+'\')">'+c[2]+' · '+c[0]+'</div>';
+    }).join('')+'</div>'; }
+  if(o.k==='tipo') h='<div class="doc"><h2 style="font-size:clamp(5rem,18vw,15rem)">Teko</h2>'+
+    '<p style="font-family:var(--nar)">Arial Narrow · cuerpo, datos y sistema.</p></div>';
+  if(o.k==='tex') h='<div class="tex">'+
+    [['Moiré CRT','Interferencia · pantalla analógica'],['Tartan Punk','Textil · rebeldía juvenil'],
+     ['Bandana Paisley','Textil · calle e identidad'],['Holograma','Material · reflejo iridiscente'],
+     ['Signal Noise','Digital · distorsión de datos']].map(function(t){
+      return '<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('')+'</div>';
+  if(o.k==='vid') h='<video controls playsinline poster="MARLON_assets/poster.jpg">'+
+    '<source src="MARLON_assets/puente.mp4" type="video/mp4"></video>'+
+    '<p style="margin-top:14px;font-size:11px;letter-spacing:.14em;opacity:.5">MARLON VILLAMIL · 2:58 · ABRIL 2026</p>';
+  wb.innerHTML=h;
+  if(window.gsap&&!RM) gsap.from(wb.children,{opacity:0,y:16,duration:.5,ease:'expo.out'});
+}
+
+/* ═══ EL CUELGUE · el puente entre las dos épocas ═══ */
+function colgar(){
+  var b=document.getElementById('bsod');
+  b.classList.add('on');
+  setTimeout(function(){
+    b.classList.remove('on');
+    document.body.classList.add('digital');   /* del otro lado del arco */
+    cerrar();
+  },4200);
+}
+
+
+/* ═══ EL CINE · el video no es contenido: es el acontecimiento ═══ */
+function abrirCine(){
+  var c=document.getElementById('cine'), v=document.getElementById('cinev');
+  c.classList.add('on'); v.currentTime=0;
+  v.play().catch(function(){});            /* con AUDIO: aqui suena nuevo */
+  v.onended=function(){cerrarCine(); document.body.classList.add('digital');};
+}
+function cerrarCine(){
+  var c=document.getElementById('cine'), v=document.getElementById('cinev');
+  if(!c.classList.contains('on')) return;   /* sin esto, cualquier ESC volteaba el sitio a oscuro */
+  v.pause(); c.classList.remove('on');
+  document.body.classList.add('digital');   /* se vuelve del otro lado del arco */
+}
+addEventListener('keydown',function(e){if(e.key==='Escape')cerrarCine()});
+
+/* ═══ EL DISCO SABE QUÉ HAS VISTO ═══ */
+var VISTOS={};
+function marcar(o){
+  if(VISTOS[o.n]) return;
+  VISTOS[o.n]=1;
+  var n=Object.keys(VISTOS).length, tot=FS.length-1;
+  document.querySelectorAll('.fila').forEach(function(f){
+    if(f.querySelector('.nom').textContent.indexOf(o.n)===0) f.classList.add('visto');
+  });
+  var i=document.querySelector('#prog i'); if(i) i.style.width=Math.min(100,n/tot*100)+'%';
+  var pn=document.getElementById('pie-n');
+  if(pn) pn.textContent=n+' DE '+tot+' EXPLORADOS';
+  if(n>=tot){ var l=document.querySelector('.fila.lock');
+    if(l){l.classList.remove('lock'); l.querySelector('.tip').textContent='desbloqueado';} }
+}
+
+/* ═══ EL DISCO ESTÁ ENCENDIDO ═══ */
+(function(){
+  var r=document.getElementById('reloj'), a=document.getElementById('act');
+  var ACT=['leyendo sector 0x1F','indexando /OUTFITS','verificando integridad',
+           'montado · solo lectura','cabezal en reposo','cache 2 MB'];
+  function tick(){
+    var d=new Date(), hh=('0'+d.getHours()).slice(-2), mm=('0'+d.getMinutes()).slice(-2),
+        ss=('0'+d.getSeconds()).slice(-2);
+    if(r) r.textContent=hh+':'+mm+':'+ss;
+    /* su ATMOSFERA dice "el azul de un BSOD a las 3am": la pieza lo sabe */
+    if(d.getHours()>=2 && d.getHours()<5) document.body.classList.add('tresam');
+  }
+  tick(); setInterval(tick,1000);
+  var k=0; if(a){ a.textContent=ACT[0];
+    setInterval(function(){k=(k+1)%ACT.length; a.textContent=ACT[k];},4200); }
+})();
+
+/* ═══ MONTAJE ═══ */
+(function(){
+  var m=document.getElementById('mount'), ls=m.querySelectorAll('.l'), bar=m.querySelector('.bar i');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap){
+    m.style.display='none'; return;
+  }
+  gsap.timeline()
+   .to(ls,{opacity:1,duration:.01,stagger:.19})
+   .to(bar,{width:'100%',duration:.9,ease:'power1.inOut'},'-=.4')
+   .to(m,{opacity:0,duration:.5,onComplete:function(){m.style.display='none'}},'+=.2')
+   /* fromTo, no from: si la timeline no corre, el contenido EXISTE igual.
+      Es el bug que tenia el brand book original (.reveal{opacity:0} en CSS). */
+   .fromTo('.cab h1',{yPercent:40,opacity:0},{yPercent:0,opacity:1,duration:.8,ease:'expo.out',immediateRender:false},'-=.3')
+   .fromTo('.fila',{opacity:0,x:-14},{opacity:1,x:0,duration:.5,stagger:.045,ease:'expo.out',immediateRender:false},'-=.5');
+})();
+/* red de seguridad: pase lo que pase con el motor, a los 4s el disco es legible */
+setTimeout(function(){
+  var m=document.getElementById('mount'); if(m) m.style.display='none';
+  document.querySelectorAll('.cab h1,.fila').forEach(function(e){
+    e.style.opacity=1; e.style.transform='none';});
+},4000);
+</script>
